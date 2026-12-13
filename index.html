@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NullZone | Gaming & Toys Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body id="page-home">
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo"><span class="text-gradient">NULL</span>ZONE</a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            Cart <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Hero Section ===== -->
+    <section class="hero">
+      <div class="container">
+        <h1>ENTER THE <span class="text-gradient">NULLZONE</span></h1>
+        <p>Your ultimate destination for gaming gear, toys and collectibles.
+           Level up your play with the best gear in Egypt.</p>
+        <a href="products.html" class="btn btn-primary">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- ===== Featured Products ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Featured <span class="text-gradient">Products</span></h2>
+        <p class="section-subtitle">Hand-picked gear our gamers love the most this month.</p>
+        <div class="products-grid" id="featured-products">
+          <!-- products are rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Popular Categories ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Popular <span class="text-gradient">Categories</span></h2>
+        <p class="section-subtitle">From action figures to pro gaming gear, find your zone.</p>
+        <div class="category-grid" id="home-categories">
+          <!-- categories are rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Special Offers ===== -->
+    <section class="offer-banner">
+      <div class="container">
+        <h2>SPECIAL <span class="text-gradient">OFFERS</span></h2>
+        <p>Limited-time deals on consoles, headsets and board games. Grab yours before it's gone!</p>
+        <a href="products.html" class="btn btn-outline">View All Deals</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Deals of the <span class="text-gradient">Week</span></h2>
+        <p class="section-subtitle">Big discounts on our best-selling products.</p>
+        <div class="products-grid" id="offer-products">
+          <!-- products are rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Customer Reviews ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">What Our <span class="text-gradient">Gamers Say</span></h2>
+        <p class="section-subtitle">Real reviews from real players across Egypt.</p>
+        <div class="reviews-grid">
+          <div class="review-card fade-in">
+            <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Ordered the PlayHub 5 and it arrived the next day. Best gaming store in Egypt, hands down."</p>
+            <div class="review-author">
+              <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Omar K.">
+              <span>Omar K. - Cairo</span>
+            </div>
+          </div>
+          <div class="review-card fade-in">
+            <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Great selection of board games and puzzles for family night. Prices are fair and delivery was fast."</p>
+            <div class="review-author">
+              <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Mariam A.">
+              <span>Mariam A. - Alexandria</span>
+            </div>
+          </div>
+          <div class="review-card fade-in">
+            <div class="product-rating">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p>"The Focus Pro headset is amazing for the price. Customer support answered all my questions quickly."</p>
+            <div class="review-author">
+              <img src="https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Youssef H.">
+              <span>Youssef H. - Giza</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo"><span class="text-gradient">NULL</span>ZONE</a>
+          <p style="margin-top: 12px;">The zone where gamers and toy lovers meet. Quality gear, fair prices, fast delivery across Egypt.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Top Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=Gaming%20Consoles">Gaming Consoles</a></li>
+            <li><a href="products.html?category=Gaming%20Headsets">Gaming Headsets</a></li>
+            <li><a href="products.html?category=Video%20Games">Video Games</a></li>
+            <li><a href="products.html?category=Action%20Figures">Action Figures</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <ul class="footer-links">
+            <li>123 Gaming Street, Cairo, Egypt</li>
+            <li><a href="tel:+201234567890">+20 123 456 7890</a></li>
+            <li><a href="mailto:hello@nullzone.com">hello@nullzone.com</a></li>
+          </ul>
+          <div class="social-links" style="margin-top: 16px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="X">x</a>
+            <a href="#" aria-label="YouTube">yt</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 NullZone. All rights reserved. This is a university project.</div>
+    </div>
+  </footer>
+
+  <!-- Toast notification for "added to cart" -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

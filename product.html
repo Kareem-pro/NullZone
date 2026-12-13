@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | NullZone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-product">
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo"><span class="text-gradient">NULL</span>ZONE</a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            Cart <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <!-- The product info is filled in by JavaScript based on the ?id= in the URL -->
+        <div class="product-detail">
+          <div class="product-detail-image">
+            <img id="detail-image" src="" alt="Product image">
+          </div>
+          <div class="product-detail-info">
+            <span class="product-category" id="detail-category"></span>
+            <h1 id="detail-name"></h1>
+            <div class="product-rating" id="detail-rating"></div>
+            <div class="product-price" id="detail-price"></div>
+            <p class="product-description" id="detail-description"></p>
+
+            <!-- Quantity selector -->
+            <div class="quantity-selector">
+              <button id="quantity-decrease">-</button>
+              <span id="quantity-value">1</span>
+              <button id="quantity-increase">+</button>
+            </div>
+
+            <button class="btn btn-primary" id="add-to-cart-detail">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Related Products ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Related <span class="text-gradient">Products</span></h2>
+        <div class="products-grid" id="related-products"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo"><span class="text-gradient">NULL</span>ZONE</a>
+          <p style="margin-top: 12px;">The zone where gamers and toy lovers meet. Quality gear, fair prices, fast delivery across Egypt.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Top Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=Gaming%20Consoles">Gaming Consoles</a></li>
+            <li><a href="products.html?category=Gaming%20Headsets">Gaming Headsets</a></li>
+            <li><a href="products.html?category=Video%20Games">Video Games</a></li>
+            <li><a href="products.html?category=Action%20Figures">Action Figures</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <ul class="footer-links">
+            <li>123 Gaming Street, Cairo, Egypt</li>
+            <li><a href="tel:+201234567890">+20 123 456 7890</a></li>
+            <li><a href="mailto:hello@nullzone.com">hello@nullzone.com</a></li>
+          </ul>
+          <div class="social-links" style="margin-top: 16px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="X">x</a>
+            <a href="#" aria-label="YouTube">yt</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 NullZone. All rights reserved. This is a university project.</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
