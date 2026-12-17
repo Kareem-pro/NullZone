@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Inventory | NullZone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- shared theme first, then the table-only styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="table.css">
+</head>
+<body id="page-table">
+
+  <!-- ===== Navigation Bar (same as other pages) ===== -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo"><span class="text-gradient">NULL</span>ZONE</a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="table.html">Inventory</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            Cart <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Page title ===== -->
+    <div class="table-header container">
+      <h1>NullZone <span class="text-gradient">Product Inventory</span></h1>
+      <p>Simple overview of our sample products and prices.</p>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <!-- ===== Search bar ===== -->
+        <div class="table-toolbar">
+          <input type="text" id="inventory-search" class="table-search" placeholder="Search products...">
+        </div>
+
+        <!-- ===== Inventory table ===== -->
+        <div class="table-card">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <!-- rows are rendered here by JavaScript -->
+            <tbody id="inventory-body"></tbody>
+          </table>
+          <p class="table-no-results" id="inventory-no-results" style="display: none;">
+            No products found.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo"><span class="text-gradient">NULL</span>ZONE</a>
+          <p style="margin-top: 12px;">The zone where gamers and toy lovers meet. Quality gear, fair prices, fast delivery across Egypt.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="table.html">Inventory</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Top Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=Gaming%20Consoles">Gaming Consoles</a></li>
+            <li><a href="products.html?category=Gaming%20Headsets">Gaming Headsets</a></li>
+            <li><a href="products.html?category=Video%20Games">Video Games</a></li>
+            <li><a href="products.html?category=Action%20Figures">Action Figures</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <ul class="footer-links">
+            <li>123 Gaming Street, Cairo, Egypt</li>
+            <li><a href="tel:+201234567890">+20 123 456 7890</a></li>
+            <li><a href="mailto:hello@nullzone.com">hello@nullzone.com</a></li>
+          </ul>
+          <div class="social-links" style="margin-top: 16px;">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="X">x</a>
+            <a href="#" aria-label="YouTube">yt</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 NullZone. All rights reserved. This is a university project.</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <!-- Small script just for this page -->
+  <script>
+    // ---------- Sample inventory data (12 products) ----------
+    var inventory = [
+      { id: "NZ-001", name: "Shadow Legend Figure", category: "Action Figures", price: 850 },
+      { id: "NZ-002", name: "Kingdom Quest Board Game", category: "Board Games", price: 950 },
+      { id: "NZ-003", name: "Grandmaster Chess Set", category: "Board Games", price: 780 },
+      { id: "NZ-004", name: "Neon Racer Deluxe", category: "Video Games", price: 1100 },
+      { id: "NZ-005", name: "Shadow Strike Pro", category: "Video Games", price: 1250 },
+      { id: "NZ-006", name: "Focus Pro Headset", category: "Gaming Headsets", price: 1450 },
+      { id: "NZ-007", name: "Neon Wave Headset", category: "Gaming Headsets", price: 990 },
+      { id: "NZ-008", name: "Immerse One VR", category: "VR Headsets", price: 9500 },
+      { id: "NZ-009", name: "PlayHub 5 Console", category: "Gaming Consoles", price: 32000 },
+      { id: "NZ-010", name: "Party Play Console Pack", category: "Gaming Consoles", price: 19500 },
+      { id: "NZ-011", name: "Marathon Pro Chair", category: "Gaming Chairs", price: 8900 },
+      { id: "NZ-012", name: "Studio Setup Chair", category: "Gaming Chairs", price: 6200 }
+    ];
+
+    // ---------- Element references ----------
+    var tableBody = document.getElementById("inventory-body");
+    var searchInput = document.getElementById("inventory-search");
+    var noResults = document.getElementById("inventory-no-results");
+
+    // Render the table rows that match the search text
+    function renderInventory() {
+      var searchText = searchInput.value.toLowerCase();
+      tableBody.innerHTML = "";
+
+      for (var i = 0; i < inventory.length; i++) {
+        var item = inventory[i];
+        var matchesSearch = item.name.toLowerCase().indexOf(searchText) !== -1 ||
+                            item.category.toLowerCase().indexOf(searchText) !== -1 ||
+                            item.id.toLowerCase().indexOf(searchText) !== -1;
+
+        if (matchesSearch) {
+          var row = document.createElement("tr");
+          row.innerHTML =
+            "<td>" + item.id + "</td>" +
+            "<td>" + item.name + "</td>" +
+            "<td>" + item.category + "</td>" +
+            '<td class="price">EGP ' + item.price.toLocaleString("en-EG") + "</td>";
+          tableBody.appendChild(row);
+        }
+      }
+
+      // show a message if nothing matched
+      noResults.style.display = tableBody.children.length === 0 ? "block" : "none";
+    }
+
+    // Re-render the table whenever the user types in the search bar
+    searchInput.addEventListener("input", renderInventory);
+
+    // First render when the page opens
+    renderInventory();
+
+    // Hamburger menu for mobile (same behavior as the main site)
+    var menuToggle = document.getElementById("menu-toggle");
+    var navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>
