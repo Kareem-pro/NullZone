@@ -1,0 +1,170 @@
+/* ============================================
+   NullZone - Inventory Table Styles
+   Only the styles for table.html live here.
+   The shared site theme comes from style.css.
+   ============================================ */
+
+/* ---------- Page header ---------- */
+.table-header {
+  text-align: center;
+  padding: 48px 0 24px;
+}
+
+.table-header h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.table-header p {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Search + category filter ---------- */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.table-search {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 12px 20px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+  width: 280px;
+  max-width: 100%;
+  transition: var(--transition);
+}
+
+.table-search:focus {
+  outline: none;
+  border-color: var(--color-blue);
+}
+
+.table-filter {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 12px 20px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.table-filter:focus {
+  outline: none;
+  border-color: var(--color-blue);
+}
+
+/* ---------- Table card ---------- */
+.table-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px;
+  /* lets the table scroll sideways on very small screens */
+  overflow-x: auto;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px; /* forces horizontal scroll instead of squashing on mobile */
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* header row: purple to blue gradient like the buttons */
+.inventory-table thead th {
+  background: var(--gradient-main);
+  color: #ffffff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* alternating row colors (zebra stripes) */
+.inventory-table tbody tr:nth-child(odd) {
+  background: var(--color-surface);
+}
+
+.inventory-table tbody tr:nth-child(even) {
+  background: var(--color-surface-light);
+}
+
+/* hover effect on rows */
+.inventory-table tbody tr {
+  transition: var(--transition);
+}
+
+.inventory-table tbody tr:hover {
+  background: rgba(47, 123, 255, 0.15);
+}
+
+.inventory-table td.price {
+  color: var(--color-blue-bright);
+  font-weight: 700;
+}
+
+/* ---------- Availability badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-in {
+  background: rgba(47, 191, 113, 0.15);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.badge-low {
+  background: rgba(245, 165, 36, 0.15);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+}
+
+.badge-out {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+/* message when search finds nothing */
+.table-no-results {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 32px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  .table-header h1 {
+    font-size: 26px;
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+  }
+
+  .table-search {
+    width: 100%;
+  }
+}
